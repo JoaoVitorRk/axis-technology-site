@@ -464,9 +464,10 @@ video{pointer-events:none}
       if(/[?&]hero=3d/.test(location.search))return;
       var cel=matchMedia('(max-width: 980px)').matches;
       var ios=/[?&]ios=1/.test(location.search)||/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-      /* telas grandes ou de alta densidade recebem o filme em 1440p; as demais, em 1080p */
+      /* Peso do filme por aparelho. Celular: 720x1280 (em 1080x1920 o filme travava no aparelho). iPad, que toca o filme
+         dentro de <img>: 1280x720, pelo mesmo cuidado. Computador: 1080p, ou 1440p em telas grandes ou de alta densidade. */
       var hd=!cel&&!ios&&innerHeight*(window.devicePixelRatio||1)>1200&&!(navigator.connection&&navigator.connection.saveData);
-      var src=cel?'media/hero-9x16.mp4':(hd?'media/hero-16x9-2k.mp4':'media/hero-16x9.mp4'),poster=cel?'media/hero-poster-cel.jpg':'media/hero-poster.jpg';
+      var src=cel?'media/hero-9x16.mp4?v=2':(ios?'media/hero-16x9-720.mp4':(hd?'media/hero-16x9-2k.mp4':'media/hero-16x9.mp4')),poster=cel?'media/hero-poster-cel.jpg':'media/hero-poster.jpg';
       var slot=document.getElementById('heroSlot');
       document.getElementById('heroPoster').src=poster;
       window.__ios=ios;
